@@ -7,6 +7,26 @@ st.set_page_config(
     layout="wide",
 )
 
+with st.expander("📘 Metodología, Semáforo Poka-Yoke y Límites del Modelo (Transparencia)"):
+    st.markdown("""
+    **1. Qué es este tablero (y qué no es):**
+    Es un radar de priorización ciudadana basado en datos abiertos de SECOP II (`datos.gov.co`). **No emite veredictos legales ni afirma intencionalidad**; señala patrones o inconsistencias para revisar en el expediente (`urlproceso`).
+
+    **2. Semáforo *Poka-Yoke*:**
+    * **🟢 Verde:** Campos clave presentes y consistentes, sin banderas rojas ni negras activas en las reglas actuales (*no equivale a auditoría completa ni garantía de probidad*).
+    * **🟡 Amarillo:** Faltan datos o hay valores ambiguos/indefinidos (ej. fecha de firma vacía o ubicación *"No Definido"*). Alerta de trazabilidad incompleta.
+    * **🔴 Rojo:** Presenta una o más **Banderas Rojas** o una **Bandera Negra**; requiere revisión prioritaria.
+
+    **3. Reglas de Banderas Rojas y Bandera Negra:**
+    * **Sin licitación abierta (`FLAG_Sin_Licitacion`):** Modalidad de contratación directa o régimen especial según SECOP II.
+    * **Alto monto (`FLAG_Alto_Monto`):** Valor del contrato `>= $500.000.000 COP`.
+    * **Concentración (`FLAG_Concentracion`):** Mismo `documento_proveedor` con `>= 3` contratos en la muestra consultada.
+    * **Bandera Negra (`FLAG_Bandera_Negra`):** Inconsistencia crítica objetiva (ej. valor `<= 0` en estado activo/ejecución, o alerta `>= 2` combinada con fecha o ubicación indefinida).
+
+    **4. Sesgo de superficie y "letra pequeña":**
+    Los datos tabulares no muestran anexos técnicos, estudios previos, adiciones, prórrogas ni posible fraccionamiento contractual. Verifica siempre los documentos del proceso en SECOP II.
+    """)
+    
 CSV_URL = (
     "https://raw.githubusercontent.com/veeduriaseguridadalimentariaco-code/"
     "auditoria-pae-secop/main/datos/auditoria_pae_secop.csv"
