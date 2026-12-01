@@ -74,14 +74,64 @@ df_limpio = df_limpio.sort_values(
     by=["Total_Banderas_Rojas", "valor_del_contrato"],
     ascending=[False, False]
 )
+# --- BANDERAS NEGRAS (Inconsistencias objetivas críticas en el registro) ---
+valor_no_positivo = df_limpio["valor_del_contrato"] <= 0
+estado_activo = (
+    df_limpio["estado_contrato"]
+    .astype(str)
+    .str.contains("Activo|Ejecucion|Ejecución|Celebrado", case=False, na=False)
+    if "estado_contrato" in df_limpio.columns
+    else pd.Series(False, index=df_limpio.index)
+)
+
+fecha_vacia = (
+    df_limpio["fecha_de_firma"].isna()
+    | df_limpio["fecha_de_firma"].astype(str).str.strip().isin(["", "None", "nan", "NaT"])
+    if "fecha_de_firma" in df_limpio.columns
+    else pd.Series(True, index=df_limpio.index)
+)
+
+ubicacion_indefinida = pd.Series(False, index=df_limpio.index)
+for col_ubi in ["departamento", "ciudad"]:
+    if col_ubi in df_limpio.columns:
+        ubicacion_indefinida = (
+            ubicacion_indefinida
+            | df_limpio[col_ubi].isna()
+            | df_limpio[col_ubi].astype(str).str.strip().isin(["", "None", "nan", "No Definido"])
+        )
+
+df_limpio["FLAG_Bandera_Negra"] = (
+    (valor_no_positivo & estado_activo)
+    | ((df_limpio["Total_Banderas_Rojas"] >= 2) & (fecha_vacia | ubicacion_indefinida))
+)
+
+# --- SEMAFORO POKA-YOKE (Rojo / Amarillo / Verde) ---
+dato_incompleto = fecha_vacia | ubicacion_indefinida
+
+def clasificar_semaforo(row_idx):
+    if bool(df_limpio.loc[row_idx, "FLAG_Bandera_Negra"]) or int(df_limpio.loc[row_idx, "Total_Banderas_Rojas"]) > 0:
+        return "🔴 Rojo"
+    if bool(dato_incompleto.loc[row_idx]):
+        return "🟡 Amarillo"
+    return "🟢 Verde"
+
+df_limpio["Semaforo_PokaYoke"] = [clasificar_semaforo(i) for i in df_limpio.index]
+
+# Ordenamos priorizando bandera negra, total de banderas rojas y mayor valor
+df_limpio = df_limpio.sort_values(
+    by=["FLAG_Bandera_Negra", "Total_Banderas_Rojas", "valor_del_contrato"],
+    ascending=[False, False, False]
+)
 
 # 4. Resumen en consola (visible en los logs de GitHub Actions)
 alertas_criticas = df_limpio[df_limpio["Total_Banderas_Rojas"] >= 2]
+banderas_negras = df_limpio[df_limpio["FLAG_Bandera_Negra"]]
 print(f"Contratos con 2 o mas banderas rojas detectadas: {len(alertas_criticas)}")
+print(f"Contratos con bandera negra detectada: {len(banderas_negras)}")
 cols_resumen = [
     c for c in [
         "nombre_entidad", "departamento", "modalidad_de_contratacion",
-        "valor_del_contrato", "Total_Banderas_Rojas"
+        "valor_del_contrato", "Total_Banderas_Rojas", "FLAG_Bandera_Negra", "Semaforo_PokaYoke"
     ] if c in df_limpio.columns
 ]
 print("\nTop 5 contratos con mayor alerta:")
