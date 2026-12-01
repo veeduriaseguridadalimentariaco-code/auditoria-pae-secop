@@ -70,11 +70,7 @@ df_limpio["Total_Banderas_Rojas"] = (
     df_limpio["FLAG_Concentracion"].astype(int)
 )
 
-df_limpio = df_limpio.sort_values(
-    by=["Total_Banderas_Rojas", "valor_del_contrato"],
-    ascending=[False, False]
-)
-# --- BANDERAS NEGRAS (Inconsistencias objetivas críticas en el registro) ---
+# --- BANDERAS NEGRAS (Inconsistencias objetivas criticas en el registro) ---
 valor_no_positivo = df_limpio["valor_del_contrato"] <= 0
 estado_activo = (
     df_limpio["estado_contrato"]
