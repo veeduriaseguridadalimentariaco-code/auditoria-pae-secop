@@ -1,28 +1,28 @@
 # Reporte Semanal de Auditoría Ciudadana PAE — SECOP II
-**Fecha de generación:** 2026-12-01 01:22 UTC  
-**Rango de fechas de firma en el corte:** 2026-09-18 a 2026-11-27
+**Fecha de generación:** 2026-12-07 13:12 UTC  
+**Rango de fechas de firma en el corte:** 2026-09-24 a 2026-12-03
 
 ## 1. Radiografía del corte
 | Indicador | Valor |
 | :--- | :--- |
 | **Contratos analizados** | 1,000 |
-| **Valor total acumulado** | $353,779,689,052 COP |
-| **Mediana / Promedio** | $16,989,000 / $353,779,689 COP |
-| **Semáforo Poka-Yoke** | 🔴 Rojo: 368 · 🟡 Amarillo: 202 · 🟢 Verde: 430 |
-| **Alertas críticas (≥ 2 Banderas Rojas)** | 133 |
-| **Banderas Negras** | 84 |
-| **Contratos de Prestación de Servicios (filtrados de alerta directa)** | 498 |
-| **Convenios Interadministrativos (excluidos de concentración privada)** | 186 |
-| **Vacíos de trazabilidad** | 305 sin fecha · 160 ubicación indefinida · 5 con valor $0 |
+| **Valor total acumulado** | $305,029,095,795 COP |
+| **Mediana / Promedio** | $16,989,000 / $305,029,096 COP |
+| **Semáforo Poka-Yoke** | 🔴 Rojo: 357 · 🟡 Amarillo: 189 · 🟢 Verde: 454 |
+| **Alertas críticas (≥ 2 Banderas Rojas)** | 125 |
+| **Banderas Negras** | 83 |
+| **Contratos de Prestación de Servicios (filtrados de alerta directa)** | 503 |
+| **Convenios Interadministrativos (excluidos de concentración privada)** | 184 |
+| **Vacíos de trazabilidad** | 291 sin fecha · 154 ubicación indefinida · 7 con valor $0 |
 
 ## 2. Top 5 Departamentos por monto
 | Departamento | Contratos | Monto total (COP) | Banderas Negras |
 | :--- | :---: | :---: | :---: |
-| Antioquia | 151 | $59,512,369,013 | 18 |
-| Córdoba | 2 | $37,608,655,080 | 0 |
-| No Definido | 113 | $30,688,382,519 | 9 |
-| Cundinamarca | 40 | $29,758,299,106 | 0 |
+| Antioquia | 142 | $49,876,694,368 | 17 |
+| No Definido | 106 | $30,141,513,888 | 9 |
+| Cundinamarca | 40 | $29,320,480,696 | 0 |
 | Arauca | 4 | $26,050,618,769 | 0 |
+| La Guajira | 46 | $25,977,696,745 | 5 |
 
 ## 3. Top 5 Operadores Privados por concentración de contratos
 | Proveedor adjudicado | Contratos | Entidades distintas | Monto acumulado (COP) |
