@@ -1,5 +1,5 @@
 # Reporte Semanal de Auditoría Ciudadana PAE — SECOP II
-**Fecha de generación:** 2026-12-07 13:12 UTC  
+**Fecha de generación:** 2026-12-14 13:52 UTC  
 **Rango de fechas de firma en el corte:** 2026-09-24 a 2026-12-03
 
 ## 1. Radiografía del corte
